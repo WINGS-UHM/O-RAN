@@ -1,0 +1,74 @@
+# OpenISAC-Edge n257 SA cell paired with ue_n257_uhd_b200.conf.
+# 50 MHz, 32 PRBs, 120 kHz common SCS and 120 kHz Case D SSB.
+
+cu_cp:
+  amf:
+    addrs: ["10.53.1.2"]
+    port: 38412
+    bind_addrs: ["10.53.1.1"]
+    supported_tracking_areas:
+      - tac: 7
+        plmn_list:
+          - plmn: "00101"
+            tai_slice_support_list:
+              - sst: 1
+
+cu_up:
+  ngu:
+    socket:
+      - bind_addr: 10.53.1.1
+
+ru_sdr:
+  # X310 with shared 10 MHz and PPS, a suitable daughterboard and external converters.
+  device_driver: uhd
+  device_args: "type=x300,master_clock_rate=184.32e6"
+  clock: external
+  sync: external
+  srate: 61.44
+  # Example non-inverting conversion with a 24.5 GHz LO. Match both frequencies on the UE.
+  dl_freq_Hz: 3499840000
+  ul_freq_Hz: 3499840000
+  tx_gain: 0
+  rx_gain: 31.5
+
+cell_cfg:
+  # Both the channel centre and SSB are at 27999.84 MHz.
+  dl_arfcn: 2079163
+  band: 257
+  channel_bandwidth_MHz: 50
+  common_scs: 120
+  plmn: "00101"
+  tac: 7
+  pci: 1
+  # DDSUUUUUUU repeats eight times per 10 ms frame.
+  tdd_ul_dl_cfg:
+    dl_ul_tx_period: 10
+    nof_dl_slots: 2
+    nof_dl_symbols: 8
+    nof_ul_slots: 7
+    nof_ul_symbols: 0
+  # Centre the 12-PRB B4 preamble between the PUCCH resources of this single-UE cell.
+  prach:
+    prach_config_index: 112
+    prach_frequency_start: 10
+    # Four contention-based preambles share one root with room for residual path delay.
+    zero_correlation_zone: 13
+    total_nof_ra_preambles: 4
+    nof_cb_preambles_per_ssb: 4
+  pucch:
+    nof_cell_res_set_configs: 1
+    nof_cell_sr_res: 2
+    nof_cell_csi_res: 1
+  csi:
+    csi_rs_enabled: true
+
+log:
+  filename: /tmp/gnb_n257_uhd_x310.log
+  all_level: info
+
+isac:
+  enabled: true
+  bind_addr: 127.0.0.1
+  port: 5557
+  nof_rx_ports: 1
+  nof_tx_layers: 1
