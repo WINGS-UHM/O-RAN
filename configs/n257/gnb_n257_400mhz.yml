@@ -1,0 +1,91 @@
+# OpenISAC-Edge n257 paired with ue_n257_400mhz.conf.
+# 400 MHz, 264 PRBs, 120 kHz common and SSB spacing.
+
+cu_cp:
+  amf:
+    addrs: ["10.53.1.2"]
+    port: 38412
+    bind_addrs: ["10.53.1.1"]
+    supported_tracking_areas:
+      - tac: 7
+        plmn_list:
+          - plmn: "00101"
+            tai_slice_support_list:
+              - sst: 1
+
+cu_up:
+  ngu:
+    socket:
+      - bind_addr: 10.53.1.1
+
+ru_sdr:
+  srate: 491.52
+
+  # ZeroMQ
+  device_driver: zmq
+  device_args: "tx_port=tcp://127.0.0.1:25700,rx_port=tcp://127.0.0.1:25701"
+  tx_gain: 0
+  rx_gain: 0
+
+  # UHD (X410, external 10 MHz and PPS)
+  # device_driver: uhd
+  # device_args: "type=x4xx,master_clock_rate=491.52e6"
+  # clock: external
+  # sync: external
+  # tx_gain: 0
+  # rx_gain: 31.5
+  # dl_freq_Hz: 3499840000
+  # ul_freq_Hz: 3499840000
+
+cell_cfg:
+  # 27999.84 MHz over the air. The UHD block assumes a 24.5 GHz converter LO.
+  dl_arfcn: 2079163
+  band: 257
+  channel_bandwidth_MHz: 400
+  common_scs: 120
+  plmn: "00101"
+  tac: 7
+  pci: 1
+  # DDSUUUUUUU repeats eight times per 10 ms frame.
+  tdd_ul_dl_cfg:
+    dl_ul_tx_period: 10
+    nof_dl_slots: 2
+    nof_dl_symbols: 8
+    nof_ul_slots: 7
+    nof_ul_symbols: 0
+  # Centre the 12-PRB B4 preamble between the PUCCH resources of this single-UE cell.
+  prach:
+    prach_config_index: 112
+    prach_frequency_start: 126
+    # Four contention-based preambles share one root with room for residual path delay.
+    zero_correlation_zone: 13
+    total_nof_ra_preambles: 4
+    nof_cb_preambles_per_ssb: 4
+  pucch:
+    nof_cell_res_set_configs: 1
+    nof_cell_sr_res: 2
+    nof_cell_csi_res: 1
+  csi:
+    csi_rs_enabled: true
+
+log:
+  filename: /tmp/gnb_n257_400mhz.log
+  all_level: info
+
+pcap:
+  ngap_enable: false
+  n3_enable: false
+  e1ap_enable: false
+  e2ap_enable: false
+  f1ap_enable: false
+  f1u_enable: false
+  rlc_enable: false
+  mac_enable: false
+  xnap_enable: false
+
+isac:
+  enabled: true
+  bind_addr: 0.0.0.0
+  port: 5556
+  nof_rx_ports: 1
+  nof_tx_layers: 1

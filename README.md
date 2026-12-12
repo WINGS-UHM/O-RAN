@@ -18,7 +18,7 @@
 
 <h2 align="center">👇👇 Get Started 👇👇</h2>
 
-See the [n78 uplink sensing guide](configs/README.md) for the TDD frame diagram and paired OCUDU gNB and srsUE configurations for ZeroMQ and USRP radios.
+See the [n78 and n257 uplink sensing guide](configs/README.md) for TDD frame diagrams, paired OCUDU gNB and srsUE configurations, and instructions for switching from ZeroMQ to USRP radios.
 
 <a id="server-specification"></a>
 <details>

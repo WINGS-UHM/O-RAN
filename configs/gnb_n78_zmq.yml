@@ -58,12 +58,15 @@ log:
   all_level: info
 
 pcap:
-  mac_enable: enable
-  mac_filename: /tmp/gnb_mac.pcap
-  ngap_enable: enable
-  ngap_filename: /tmp/gnb_ngap.pcap
-  n3_filename: /tmp/gnb_n3.pcap
-  n3_enable: enable
+  ngap_enable: false
+  n3_enable: false
+  e1ap_enable: false
+  e2ap_enable: false
+  f1ap_enable: false
+  f1u_enable: false
+  rlc_enable: false
+  mac_enable: false
+  xnap_enable: false
 
 remote_control:
   bind_addr: 0.0.0.0
@@ -80,7 +83,7 @@ remote_control:
 
 isac:
   enabled: true
-  bind_addr: 127.0.0.1
+  bind_addr: 0.0.0.0
   port: 5556
   nof_rx_ports: 1
   nof_tx_layers: 1

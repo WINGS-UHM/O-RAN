@@ -60,9 +60,20 @@ log:
   filename: /tmp/gnb_n257_zmq.log
   all_level: info
 
+pcap:
+  ngap_enable: false
+  n3_enable: false
+  e1ap_enable: false
+  e2ap_enable: false
+  f1ap_enable: false
+  f1u_enable: false
+  rlc_enable: false
+  mac_enable: false
+  xnap_enable: false
+
 isac:
   enabled: true
-  bind_addr: 127.0.0.1
-  port: 5557
+  bind_addr: 0.0.0.0
+  port: 5556
   nof_rx_ports: 1
   nof_tx_layers: 1

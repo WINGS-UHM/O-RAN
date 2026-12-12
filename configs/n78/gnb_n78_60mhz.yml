@@ -1,5 +1,5 @@
-# USRP X310 gNB paired with ue_n78_uhd_b200.conf.
-# Connect the shared 10 MHz reference and PPS to both radios.
+# OpenISAC-Edge n78 paired with ue_n78_60mhz.conf.
+# 60 MHz, 162 PRBs, 30 kHz common and SSB spacing.
 
 cu_cp:
   amf:
@@ -14,19 +14,26 @@ cu_cp:
               - sst: 1
 
 ru_sdr:
-  device_driver: uhd
-  # UHD uses the x300 device family for the X310.
-  device_args: "type=x300,master_clock_rate=184.32e6"
-  clock: external
-  sync: external
-  srate: 23.04
-  tx_gain: 25
-  rx_gain: 31.5
+  srate: 61.44
+
+  # ZeroMQ
+  device_driver: zmq
+  device_args: "tx_port=tcp://127.0.0.1:2000,rx_port=tcp://127.0.0.1:2001"
+  tx_gain: 0
+  rx_gain: 0
+
+  # UHD (X310, external 10 MHz and PPS)
+  # device_driver: uhd
+  # device_args: "type=x300,master_clock_rate=184.32e6"
+  # clock: external
+  # sync: external
+  # tx_gain: 25
+  # rx_gain: 31.5
 
 cell_cfg:
   dl_arfcn: 636666
   band: 78
-  channel_bandwidth_MHz: 20
+  channel_bandwidth_MHz: 60
   common_scs: 30
   plmn: "00101"
   tac: 7
@@ -51,38 +58,30 @@ e2:
   e2sm_kpm_enabled: false
   e2sm_rc_enabled: false
   e2sm_ccc_enabled: false
-  # addr: 192.168.50.103
-  # bind_addr: 192.168.50.38
-  # port: 32222
 
 log:
-  filename: /tmp/gnb.log
+  filename: /tmp/gnb_n78_60mhz.log
   all_level: info
 
 pcap:
-  mac_enable: enable
-  mac_filename: /tmp/gnb_mac.pcap
-  ngap_enable: enable
-  ngap_filename: /tmp/gnb_ngap.pcap
-  n3_filename: /tmp/gnb_n3.pcap
-  n3_enable: enable
+  ngap_enable: false
+  n3_enable: false
+  e1ap_enable: false
+  e2ap_enable: false
+  f1ap_enable: false
+  f1u_enable: false
+  rlc_enable: false
+  mac_enable: false
+  xnap_enable: false
 
 remote_control:
   bind_addr: 0.0.0.0
   port: 8001
   enabled: true
 
-#metrics:
-#  enable_json: true
-#  layers:
-#    enable_rlc: true
-#    enable_sched: true
-#  periodicity:
-#    du_report_period: 1000
-
 isac:
   enabled: true
-  bind_addr: 127.0.0.1
+  bind_addr: 0.0.0.0
   port: 5556
   nof_rx_ports: 1
   nof_tx_layers: 1

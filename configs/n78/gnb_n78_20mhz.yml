@@ -1,0 +1,87 @@
+# OpenISAC-Edge n78 paired with ue_n78_20mhz.conf.
+# 20 MHz, 51 PRBs, 30 kHz common and SSB spacing.
+
+cu_cp:
+  amf:
+    addr: 10.53.1.2
+    port: 38412
+    bind_addr: 10.53.1.1
+    supported_tracking_areas:
+      - tac: 7
+        plmn_list:
+          - plmn: "00101"
+            tai_slice_support_list:
+              - sst: 1
+
+ru_sdr:
+  srate: 23.04
+
+  # ZeroMQ
+  device_driver: zmq
+  device_args: "tx_port=tcp://127.0.0.1:2000,rx_port=tcp://127.0.0.1:2001"
+  tx_gain: 0
+  rx_gain: 0
+
+  # UHD (X310, external 10 MHz and PPS)
+  # device_driver: uhd
+  # device_args: "type=x300,master_clock_rate=184.32e6"
+  # clock: external
+  # sync: external
+  # tx_gain: 25
+  # rx_gain: 31.5
+
+cell_cfg:
+  dl_arfcn: 636666
+  band: 78
+  channel_bandwidth_MHz: 20
+  common_scs: 30
+  plmn: "00101"
+  tac: 7
+  pci: 1
+  # Uplink sensing: DDSUUUUUUU every 5 ms at 30 kHz SCS.
+  # The special slot has 8 downlink symbols and 6 flexible symbols.
+  tdd_ul_dl_cfg:
+    dl_ul_tx_period: 10
+    nof_dl_slots: 2
+    nof_dl_symbols: 8
+    nof_ul_slots: 7
+    nof_ul_symbols: 0
+  csi:
+    csi_rs_enabled: true
+  pucch:
+    nof_cell_csi_res: 1
+
+e2:
+  enable_du_e2: false
+  enable_cu_cp_e2: false
+  enable_cu_up_e2: false
+  e2sm_kpm_enabled: false
+  e2sm_rc_enabled: false
+  e2sm_ccc_enabled: false
+
+log:
+  filename: /tmp/gnb_n78_20mhz.log
+  all_level: info
+
+pcap:
+  ngap_enable: false
+  n3_enable: false
+  e1ap_enable: false
+  e2ap_enable: false
+  f1ap_enable: false
+  f1u_enable: false
+  rlc_enable: false
+  mac_enable: false
+  xnap_enable: false
+
+remote_control:
+  bind_addr: 0.0.0.0
+  port: 8001
+  enabled: true
+
+isac:
+  enabled: true
+  bind_addr: 0.0.0.0
+  port: 5556
+  nof_rx_ports: 1
+  nof_tx_layers: 1
