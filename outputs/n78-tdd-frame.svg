@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 526" width="1200" height="526" role="img" aria-labelledby="title desc">
+  <title id="title">n78 uplink-heavy TDD frame at 30 kHz subcarrier spacing</title>
+  <desc id="desc">Each 5 ms period starts with two downlink slots, a special slot and seven full uplink slots. Uplink slots are 3 to 9 and 13 to 19. Special slots 2 and 12 start with eight downlink symbols followed by six flexible symbols.</desc>
+  <style>
+    text { font-family: 'DejaVu Sans', sans-serif; fill: #142d46; font-size: 19px; }
+    .heading { font-size: 32px; font-weight: bold; }
+    .subheading { font-size: 23px; font-weight: bold; }
+    .direction { font-size: 24px; font-weight: bold; }
+    .muted { fill: #485e73; }
+    .D rect { fill: #d5e6ff; }
+    .D text, .blue { fill: #174885; }
+    .U rect { fill: #b6ebda; }
+    .U text, .green { fill: #075847; }
+    .S rect { fill: #ffdc98; }
+    .S text { fill: #774409; }
+    .F rect { fill: #e4eaf1; }
+    .F text { fill: #344a60; }
+    .line { fill: none; stroke: #8b9fb1; stroke-width: 1.7; }
+  </style>
+  <rect width="1200" height="526" rx="18" fill="#f6f9fc"/>
+  <text x="50" y="53" class="heading">n78 TDD frame</text>
+  <text x="1150" y="50" text-anchor="end" class="muted">10 ms   ·   30 kHz SCS   ·   0.5 ms per slot</text>
+  <g id="legend">
+    <rect x="52" y="80" width="18" height="18" rx="4" fill="#609be8"/>
+    <text x="81" y="96">4 downlink slots</text>
+    <rect x="303" y="80" width="18" height="18" rx="4" fill="#e9a230"/>
+    <text x="332" y="96">2 special slots</text>
+    <rect x="535" y="80" width="18" height="18" rx="4" fill="#21a989"/>
+    <text x="564" y="96">14 uplink slots</text>
+    <text x="1150" y="96" text-anchor="end" class="green" font-weight="bold">70% uplink</text>
+  </g>
+  <g id="time-axis">
+    <text x="50" y="145" class="muted">0 ms</text>
+    <text x="600" y="145" text-anchor="middle" class="muted">5 ms</text>
+    <text x="1150" y="145" text-anchor="end" class="muted">10 ms</text>
+    <path class="line" d="M114 138 H556 M644 138 H1073"/>
+    <path d="M600 152 V252" stroke="#627a91" stroke-width="1.6" stroke-dasharray="4 4"/>
+  </g>
+  <g id="slots" text-anchor="middle">
+    <g class="D" transform="translate(50 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">D</text>
+      <text x="27.5" y="63">00</text>
+    </g>
+    <g class="D" transform="translate(105 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">D</text>
+      <text x="27.5" y="63">01</text>
+    </g>
+    <g class="S" transform="translate(160 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">S</text>
+      <text x="27.5" y="63">02</text>
+    </g>
+    <g class="U" transform="translate(215 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">U</text>
+      <text x="27.5" y="63">03</text>
+    </g>
+    <g class="U" transform="translate(270 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">U</text>
+      <text x="27.5" y="63">04</text>
+    </g>
+    <g class="U" transform="translate(325 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">U</text>
+      <text x="27.5" y="63">05</text>
+    </g>
+    <g class="U" transform="translate(380 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">U</text>
+      <text x="27.5" y="63">06</text>
+    </g>
+    <g class="U" transform="translate(435 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">U</text>
+      <text x="27.5" y="63">07</text>
+    </g>
+    <g class="U" transform="translate(490 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">U</text>
+      <text x="27.5" y="63">08</text>
+    </g>
+    <g class="U" transform="translate(545 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">U</text>
+      <text x="27.5" y="63">09</text>
+    </g>
+    <g class="D" transform="translate(600 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">D</text>
+      <text x="27.5" y="63">10</text>
+    </g>
+    <g class="D" transform="translate(655 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">D</text>
+      <text x="27.5" y="63">11</text>
+    </g>
+    <g class="S" transform="translate(710 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">S</text>
+      <text x="27.5" y="63">12</text>
+    </g>
+    <g class="U" transform="translate(765 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">U</text>
+      <text x="27.5" y="63">13</text>
+    </g>
+    <g class="U" transform="translate(820 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">U</text>
+      <text x="27.5" y="63">14</text>
+    </g>
+    <g class="U" transform="translate(875 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">U</text>
+      <text x="27.5" y="63">15</text>
+    </g>
+    <g class="U" transform="translate(930 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">U</text>
+      <text x="27.5" y="63">16</text>
+    </g>
+    <g class="U" transform="translate(985 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">U</text>
+      <text x="27.5" y="63">17</text>
+    </g>
+    <g class="U" transform="translate(1040 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">U</text>
+      <text x="27.5" y="63">18</text>
+    </g>
+    <g class="U" transform="translate(1095 164)">
+      <rect x="2" width="51" height="80" rx="7"/>
+      <text x="27.5" y="33" class="direction">U</text>
+      <text x="27.5" y="63">19</text>
+    </g>
+  </g>
+  <g id="uplink-spacing" text-anchor="middle">
+    <path class="line" d="M215 251 v13 H270 v-13 M545 251 v13 H765 v-13"/>
+    <text x="242.5" y="291" class="muted">0.5 ms</text>
+    <text x="655" y="291" class="muted">2 ms between UL starts</text>
+  </g>
+  <rect x="32" y="317" width="1136" height="187" rx="12" fill="#fff" stroke="#d5e0eb"/>
+  <text x="55" y="360" class="subheading">Special slots 2 and 12</text>
+  <text x="1145" y="359" text-anchor="end" class="muted">14 OFDM symbols per slot</text>
+  <g id="symbols" text-anchor="middle">
+    <g class="D" transform="translate(54 384)"><rect x="2" width="74" height="46" rx="6"/><text x="39" y="30">0</text></g>
+    <g class="D" transform="translate(132 384)"><rect x="2" width="74" height="46" rx="6"/><text x="39" y="30">1</text></g>
+    <g class="D" transform="translate(210 384)"><rect x="2" width="74" height="46" rx="6"/><text x="39" y="30">2</text></g>
+    <g class="D" transform="translate(288 384)"><rect x="2" width="74" height="46" rx="6"/><text x="39" y="30">3</text></g>
+    <g class="D" transform="translate(366 384)"><rect x="2" width="74" height="46" rx="6"/><text x="39" y="30">4</text></g>
+    <g class="D" transform="translate(444 384)"><rect x="2" width="74" height="46" rx="6"/><text x="39" y="30">5</text></g>
+    <g class="D" transform="translate(522 384)"><rect x="2" width="74" height="46" rx="6"/><text x="39" y="30">6</text></g>
+    <g class="D" transform="translate(600 384)"><rect x="2" width="74" height="46" rx="6"/><text x="39" y="30">7</text></g>
+    <g class="F" transform="translate(678 384)"><rect x="2" width="74" height="46" rx="6"/><text x="39" y="30">8</text></g>
+    <g class="F" transform="translate(756 384)"><rect x="2" width="74" height="46" rx="6"/><text x="39" y="30">9</text></g>
+    <g class="F" transform="translate(834 384)"><rect x="2" width="74" height="46" rx="6"/><text x="39" y="30">10</text></g>
+    <g class="F" transform="translate(912 384)"><rect x="2" width="74" height="46" rx="6"/><text x="39" y="30">11</text></g>
+    <g class="F" transform="translate(990 384)"><rect x="2" width="74" height="46" rx="6"/><text x="39" y="30">12</text></g>
+    <g class="F" transform="translate(1068 384)"><rect x="2" width="74" height="46" rx="6"/><text x="39" y="30">13</text></g>
+  </g>
+  <g text-anchor="middle" font-weight="bold">
+    <path class="line" d="M56 437 v9 H676 v-9 M680 437 v9 H1144 v-9"/>
+    <text x="366" y="480" class="blue">8 downlink symbols</text>
+    <text x="912" y="480" class="muted">6 flexible symbols</text>
+  </g>
+</svg>
