@@ -1,0 +1,83 @@
+# OpenISAC-Edge n3 FDD paired with ue_n3_20mhz.conf.
+# 20 MHz, 106 PRBs, 15 kHz common and SSB spacing.
+# Downlink 1842.5 MHz and uplink 1747.5 MHz.
+
+cu_cp:
+  amf:
+    addrs: 10.53.1.2
+    port: 38412
+    bind_addrs: 10.53.1.1
+    supported_tracking_areas:
+      - tac: 7
+        plmn_list:
+          - plmn: "00101"
+            tai_slice_support_list:
+              - sst: 1
+
+ru_sdr:
+  # X310 with external 10 MHz and 1 PPS. Adjust gains for the RF path.
+  device_driver: uhd
+  device_args: "type=x300"
+  clock: external
+  sync: external
+  srate: 23.04
+  tx_gain: 15
+  rx_gain: 20
+
+cell_cfg:
+  dl_arfcn: 368500
+  band: 3
+  channel_bandwidth_MHz: 20
+  common_scs: 15
+  plmn: "00101"
+  tac: 7
+  pci: 1
+  # Use the common search space and fallback DCI formats supported by srsUE.
+  pdcch:
+    dedicated:
+      ss2_type: common
+      dci_format_0_1_and_1_1: false
+    common:
+      ss0_index: 0
+      coreset0_index: 12
+  prach:
+    prach_config_index: 1
+  pdsch:
+    mcs_table: qam64
+  pusch:
+    mcs_table: qam64
+
+e2:
+  enable_du_e2: false
+  enable_cu_cp_e2: false
+  enable_cu_up_e2: false
+  e2sm_kpm_enabled: false
+  e2sm_rc_enabled: false
+  e2sm_ccc_enabled: false
+
+log:
+  filename: /tmp/gnb_n3_20mhz.log
+  all_level: info
+
+pcap:
+  ngap_enable: false
+  n3_enable: false
+  e1ap_enable: false
+  e2ap_enable: false
+  f1ap_enable: false
+  f1u_enable: false
+  rlc_enable: false
+  mac_enable: false
+  xnap_enable: false
+
+remote_control:
+  bind_addr: 0.0.0.0
+  port: 8001
+  enabled: true
+
+isac:
+  enabled: true
+  bind_addr: 0.0.0.0
+  port: 5556
+  nof_rx_ports: 1
+  nof_tx_layers: 1
