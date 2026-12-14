@@ -17,7 +17,7 @@ cu_cp:
 ru_sdr:
   # X310 with external 10 MHz and 1 PPS. Adjust gains for the RF path.
   device_driver: uhd
-  device_args: "type=x300,master_clock_rate=184.32e6"
+  device_args: "type=x300"
   clock: external
   sync: external
   srate: 23.04

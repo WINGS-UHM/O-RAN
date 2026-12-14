@@ -24,7 +24,7 @@ ru_sdr:
 
   # UHD (X410, external 10 MHz and PPS)
   # device_driver: uhd
-  # device_args: "type=x4xx,master_clock_rate=245.76e6"
+  # device_args: "type=x4xx"
   # clock: external
   # sync: external
   # tx_gain: 25
