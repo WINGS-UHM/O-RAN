@@ -16,9 +16,50 @@
 - Ethan Morrell (Master Student at UH Manoa) <br>
 - Matthew Matsuo (Master Student at UH Manoa)
 
+<a id="get-started"></a>
 <h2 align="center">👇👇 Get Started 👇👇</h2>
 
-See the [5G NR uplink sensing guide](configs/README.md) to run an OCUDU gNB and srsUE pair. Each band has its own radio settings and frame diagram for [n3 FDD](configs/n3/), [n78 TDD](configs/n78/) or [n257 TDD](configs/n257/).
+Clone the repository.
+
+```bash
+git clone --recurse-submodules https://github.com/WINGS-UHM/O-RAN.git
+cd O-RAN
+```
+
+### Deploy the Near-RT RIC
+
+> [!WARNING]
+> **Do not run `./install.sh` with `sudo` or from a root shell.**
+> Use a regular account with `sudo` privileges. Running as root can leave
+> Kubernetes and Helm files owned by root, causing permission errors for your
+> account. The scripts call `sudo` when needed.
+
+From `O-RAN/`, run `./install.sh`, a symbolic link to
+[`NearRT-RIC/install.sh`](NearRT-RIC/install.sh). A normal Git clone on Linux
+preserves the executable permissions, so you can run it without `chmod +x`.
+
+Replace `METALLB_POOL` with unused addresses reserved on your LAN outside
+the DHCP pool. This is the only required setting. `RIC_VERSION` is optional
+and defaults to `j` (J-release). Headlamp is enabled by default.
+
+```bash
+METALLB_POOL="192.168.50.245-192.168.50.246" RIC_VERSION=j ./install.sh
+```
+
+The installer displays the selected release for two seconds before starting.
+See the deployment guide to [select a release](NearRT-RIC/Readme.md#install-the-near-rt-ric),
+[override host settings](NearRT-RIC/Readme.md#optional) or
+[verify the deployment](NearRT-RIC/Readme.md#verify-the-deployment).
+
+### 5G NR uplink sensing
+
+We recommend two forks for the gNB and UE configurations in this repository.
+
+- **gNB** — [OpenISAC-Edge](https://github.com/OpenISAC-Edge/OpenISAC-Edge) (`isac_branch`) is our OCUDU fork. It streams uplink channel state information (CSI) for integrated sensing and communication (ISAC).
+- **UE** — Use our [WINGS-UHM/srsRAN_4G fork](https://github.com/WINGS-UHM/srsRAN_4G). Of the 5G SA profiles here, upstream srsUE supports only [n3 FDD at 20 MHz](configs/n3/). Our fork adds support for [n78 TDD](configs/n78/) and [n257 TDD](configs/n257/).
+
+See the [uplink sensing guide](configs/README.md) for installation links,
+matching gNB and UE profiles, launch commands and frame diagrams.
 
 <a id="server-specification"></a>
 <details>
@@ -50,6 +91,7 @@ See the [5G NR uplink sensing guide](configs/README.md) to run an OCUDU gNB and 
 2. [Near RT-RIC (j-release)](https://lf-o-ran-sc.atlassian.net/wiki/spaces/IAT/pages/14516684/Near-RT+RIC+J+Release)
    - Also refer [[Demo](https://zoom.us/rec/play/-crjV6kqiOjdG7zpMyQpj-1xcGV9L08r87hlVSmGhbcaK7KPUGkpkXCHnqdxEe0qzYbt2lKfJT2wX6cP.VjV0IXRtRO90Q7bY?canPlayFromShare=true&from=share_recording_detail&continueMode=true&componentName=rec-play&originRequestUrl=https%3A%2F%2Fzoom.us%2Frec%2Fshare%2FeY2NoHjQE1O4hmKW6dLByTpka6ZJm-QDbtEWu5zHZMg-JzUp30msW2HCZsjGRbFl.q_dm2igKWSBK5LUn), [Deployment Template](https://lf-o-ran-sc.atlassian.net/wiki/spaces/RICP/pages/136839195/RIC+Deployment+Template)] 
 3. RAN Stacks
+   - [Recommended gNB and UE forks for uplink sensing](#5g-nr-uplink-sensing)
    - [Open5Gs](https://open5gs.org/open5gs/docs/guide/01-quickstart/)
    - [srsRan Project](https://github.com/srsran/srsRAN_project)
    - [OAI 5G Setup](https://hackmd.io/@praveeng/6GMLAB-OAI-5G-SETUP-GUIDE#OAI-5G-SA-Setup-Guide)

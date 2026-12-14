@@ -1,0 +1,4 @@
+[submodule "NearRT-RIC/ric-dep"]
+	path = NearRT-RIC/ric-dep
+	url = https://gerrit.o-ran-sc.org/r/ric-plt/ric-dep
+	branch = master

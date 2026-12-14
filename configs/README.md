@@ -1,6 +1,20 @@
 # 5G NR uplink sensing
 
-Pair the [OpenISAC-Edge gNB](https://github.com/OpenISAC-Edge/OpenISAC-Edge) with [srsUE](https://github.com/WINGS-UHM/srsRAN_4G/tree/5g_ue_support#install-on-ubuntu). Each pair uses one 5G SA carrier, one receive port and one transmit layer. **n3 starts with UHD. n78 and n257 start with ZeroMQ.**
+## Recommended gNB and UE software
+
+- **gNB** — Use [OpenISAC-Edge](https://github.com/OpenISAC-Edge/OpenISAC-Edge), our OCUDU fork for integrated sensing and communication (ISAC). Follow the [OCUDU installation guide](https://docs.ocudu.org/user_manual/installation/) with the fork's `isac_branch` as the source. This branch supports the `isac` settings in the gNB profiles and streams uplink channel state information (CSI).
+- **UE** — Use [WINGS-UHM/srsRAN_4G](https://github.com/WINGS-UHM/srsRAN_4G). Follow the fork’s [Ubuntu installation instructions](https://github.com/WINGS-UHM/srsRAN_4G#install-on-ubuntu) to build srsUE with our n78 and n257 extensions.
+
+[Upstream srsUE](https://docs.srsran.com/projects/project/en/latest/tutorials/source/srsUE/source/index.html#limitations)
+supports 5G SA on FDD bands with 15 kHz subcarrier spacing and up to 20 MHz
+of bandwidth. Only the **n3 FDD, 20 MHz** profile below fits those limits.
+The **n78** and **n257** profiles use TDD with 30 kHz and 120 kHz spacing,
+respectively.
+
+## Choose a configuration pair
+
+Each pair uses one 5G SA carrier, one receive port and one transmit layer.
+The n3 example uses UHD. The n78 and n257 `_zmq` examples use ZeroMQ.
 
 | Band              | Channel widths (MHz)                            | Common and SSB spacing | ZeroMQ I/Q ports (DL / UL) |
 | ----------------- | ----------------------------------------------- | ---------------------- | -------------------------- |
@@ -10,7 +24,7 @@ Pair the [OpenISAC-Edge gNB](https://github.com/OpenISAC-Edge/OpenISAC-Edge) wit
 
 ## Run one pair
 
-Start the core first. The lab profiles use gNB address `10.53.1.1`, AMF `10.53.1.2:38412`, PLMN `00101`, TAC 7, SST 1 and APN `srsapn`. Use the example subscriber only on an isolated test network. Create the UE namespace once with `sudo ip netns add ue1` if it is missing.
+Start the core first. The profiles use gNB address `10.53.1.1`, AMF `10.53.1.2:38412`, PLMN `00101`, TAC 7, SST 1 and APN `srsapn`. Use the example subscriber only on an isolated test network. Create the UE namespace once with `sudo ip netns add ue1` if it is missing.
 
 From this directory, run the gNB in one terminal. Once it connects to the AMF, start the matching UE in a second terminal.
 
@@ -20,6 +34,11 @@ From this directory, run the gNB in one terminal. Once it connects to the AMF, s
 | n78 · 20 MHz · ZeroMQ  | `gnb -c gnb_n78_zmq.yml`       | `sudo srsue ue_n78_zmq.conf`       |
 | n257 · 50 MHz · ZeroMQ | `gnb -c gnb_n257_zmq.yml`      | `sudo srsue ue_n257_zmq.conf`      |
 | n78 · 30 MHz · ZeroMQ  | `gnb -c n78/gnb_n78_30mhz.yml` | `sudo srsue n78/ue_n78_30mhz.conf` |
+
+For **n78 at 20 MHz over ZeroMQ**, use [`gnb_n78_zmq.yml`](gnb_n78_zmq.yml)
+and [`ue_n78_zmq.conf`](ue_n78_zmq.conf) together. When using files from a
+band folder, check that the gNB's `ru_sdr.device_driver` and the UE's
+`[rf]` setting `device_name` both select `uhd` or both select `zmq`.
 
 For another bandwidth, choose the gNB and UE files with the same MHz suffix in the band folder. For USRP operation, check [UHD timing and gain](#uhd-timing-and-gain) before starting either radio.
 

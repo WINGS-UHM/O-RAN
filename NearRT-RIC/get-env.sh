@@ -1,32 +1,37 @@
 #!/bin/sh
 
-export E2TERM_SCTP=`kubectl get svc -n ricplt --field-selector metadata.name=service-ricplt-e2term-sctp-alpha -o jsonpath='{.items[0].spec.clusterIP}'`
-export E2MGR_HTTP=`kubectl get svc -n ricplt --field-selector metadata.name=service-ricplt-e2mgr-http -o jsonpath='{.items[0].spec.clusterIP}'`
-export KONG_PROXY=`kubectl get svc -n ricplt -l app.kubernetes.io/name=kong -o jsonpath='{.items[0].spec.clusterIP}'`
-export APPMGR_HTTP=`kubectl get svc -n ricplt --field-selector metadata.name=service-ricplt-appmgr-http -o jsonpath='{.items[0].spec.clusterIP}'`
-export NEXRAN_XAPP=`kubectl get svc -n ricxapp --field-selector metadata.name=service-ricxapp-nexran-nbi -o jsonpath='{.items[0].spec.clusterIP}' 2>/dev/null`
-if [ -z "$NEXRAN_XAPP" ]; then
-    export NEXRAN_XAPP=`kubectl get svc -n ricxapp --field-selector metadata.name=service-ricxapp-nexran-rmr -o jsonpath='{.items[0].spec.clusterIP}' 2>/dev/null`
-fi
-export INFLUXDB_IP=`kubectl get svc -n ricxapp-nexran --field-selector metadata.name=influxdb -o jsonpath='{.items[0].spec.clusterIP}' 2>/dev/null`
-INFLUXDB_USER=`kubectl -n ricxapp-nexran get secrets custom-influxdb-secret -o jsonpath="{.data.influxdb-user}" | base64 --decode 2>/dev/null`
-INFLUXDB_PASS=`kubectl -n ricxapp-nexran get secrets custom-influxdb-secret -o jsonpath="{.data.influxdb-password}" | base64 --decode 2>/dev/null`
-IARGS=""
-if [ -n "$INFLUXDB_USER" ]; then
-    IARGS="${INFLUXDB_USER}"
-    if [ -n "$INFLUXDB_PASS" ]; then
-	IARGS="${IARGS}:$INFLUXDB_PASS"
-    fi
-    IARGS="${IARGS}@"
-fi
-export INFLUXDB_URL="http://${IARGS}${INFLUXDB_IP}:8086/"
-export DBAAS_IP=`kubectl -n ricplt get pods/statefulset-ricplt-dbaas-server-0 -o jsonpath='{.status.podIP}'`
+# Assign before exporting so a failed lookup reaches the installer.
+E2TERM_SCTP=$(kubectl -n ricplt get svc service-ricplt-e2term-sctp-alpha -o jsonpath='{.spec.clusterIP}')
+E2MGR_HTTP=$(kubectl -n ricplt get svc service-ricplt-e2mgr-http -o jsonpath='{.spec.clusterIP}')
+KONG_PROXY=$(kubectl -n ricplt get svc -l app.kubernetes.io/name=kong -o jsonpath='{.items[0].spec.clusterIP}')
+APPMGR_HTTP=$(kubectl -n ricplt get svc service-ricplt-appmgr-http -o jsonpath='{.spec.clusterIP}')
+DBAAS_IP=$(kubectl -n ricplt get pods/statefulset-ricplt-dbaas-server-0 -o jsonpath='{.status.podIP}')
+export E2TERM_SCTP E2MGR_HTTP KONG_PROXY APPMGR_HTTP DBAAS_IP
 
-echo E2TERM_SCTP=$E2TERM_SCTP
-echo E2MGR_HTTP=$E2MGR_HTTP
-echo KONG_PROXY=$KONG_PROXY
-echo APPMGR_HTTP=$APPMGR_HTTP
-echo INFLUXDB_IP=$INFLUXDB_IP
-echo INFLUXDB_URL=$INFLUXDB_URL
-#echo NEXRAN_XAPP=$NEXRAN_XAPP
-echo DBAAS_IP=$DBAAS_IP
+# NexRAN and its own InfluxDB are optional on a RIC-only installation.
+NEXRAN_XAPP=$(kubectl -n ricxapp get svc service-ricxapp-nexran-nbi --ignore-not-found -o jsonpath='{.spec.clusterIP}')
+if [ -z "$NEXRAN_XAPP" ]; then
+  NEXRAN_XAPP=$(kubectl -n ricxapp get svc service-ricxapp-nexran-rmr --ignore-not-found -o jsonpath='{.spec.clusterIP}')
+fi
+INFLUXDB_IP=$(kubectl -n ricxapp-nexran get svc influxdb --ignore-not-found -o jsonpath='{.spec.clusterIP}')
+INFLUXDB_USER=""
+INFLUXDB_PASS=""
+INFLUXDB_URL=""
+if [ -n "$INFLUXDB_IP" ]; then
+  INFLUXDB_USER=$(kubectl -n ricxapp-nexran get secret custom-influxdb-secret --ignore-not-found -o jsonpath='{.data.influxdb-user}' | base64 --decode)
+  INFLUXDB_PASS=$(kubectl -n ricxapp-nexran get secret custom-influxdb-secret --ignore-not-found -o jsonpath='{.data.influxdb-password}' | base64 --decode)
+  IARGS=""
+  if [ -n "$INFLUXDB_USER" ]; then
+    IARGS="${INFLUXDB_USER}${INFLUXDB_PASS:+:$INFLUXDB_PASS}@"
+  fi
+  INFLUXDB_URL="http://${IARGS}${INFLUXDB_IP}:8086/"
+fi
+export NEXRAN_XAPP INFLUXDB_IP INFLUXDB_URL
+
+printf 'E2TERM_SCTP=%s\nE2MGR_HTTP=%s\nKONG_PROXY=%s\nAPPMGR_HTTP=%s\n' \
+  "$E2TERM_SCTP" "$E2MGR_HTTP" "$KONG_PROXY" "$APPMGR_HTTP"
+if [ -n "$INFLUXDB_IP" ]; then
+  # Keep credentials in the exported URL and out of the installation log.
+  printf 'INFLUXDB_IP=%s\nINFLUXDB_URL=http://%s:8086/\n' "$INFLUXDB_IP" "$INFLUXDB_IP"
+fi
+printf 'DBAAS_IP=%s\n' "$DBAAS_IP"
