@@ -17,18 +17,18 @@ ru_sdr:
   srate: 23.04
 
   # ZeroMQ
-  device_driver: zmq
-  device_args: "tx_port=tcp://127.0.0.1:2000,rx_port=tcp://127.0.0.1:2001"
-  tx_gain: 0
-  rx_gain: 0
+  # device_driver: zmq
+  # device_args: "tx_port=tcp://127.0.0.1:2000,rx_port=tcp://127.0.0.1:2001"
+  # tx_gain: 0
+  # rx_gain: 0
 
   # UHD (X310, external 10 MHz and PPS)
-  # device_driver: uhd
-  # device_args: "type=x300,master_clock_rate=184.32e6"
-  # clock: external
-  # sync: external
-  # tx_gain: 25
-  # rx_gain: 31.5
+  device_driver: uhd
+  device_args: type=x300
+  clock: external
+  sync: external
+  tx_gain: 15
+  rx_gain: 20
 
 cell_cfg:
   dl_arfcn: 636666
