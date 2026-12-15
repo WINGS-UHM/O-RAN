@@ -2,6 +2,12 @@
 
 Deploy the **O-RAN SC Near-RT RIC** on a single-node Kubernetes cluster.
 
+**Quick links**
+
+- [Install](#install-the-near-rt-ric) · [Verify](#verify-the-deployment) · [Grant local user access](#grant-local-user-access) · [Headlamp](#optional-headlamp-dashboard)
+- [Initialize ric-dep](#initialize-the-ric-dep-submodule-manually) · [Kubernetes configuration](#kubernetes-configuration) · [Manual deployment](#manual-near-rt-ric-deployment)
+- [Helper scripts](#helper-scripts) · [Repository structure](#repository-structure) · [Deployment output](#deployment-output)
+
 ## Install the Near-RT RIC
 
 > [!WARNING]
@@ -76,6 +82,51 @@ source ./NearRT-RIC/get-env.sh
 `EXTERNAL-IP` shown by `kubectl` for access from the LAN. If you enabled
 Headlamp, run `get-headlamp` to display the [dashboard](#optional-headlamp-dashboard)
 URL and login token.
+
+## Grant local user access
+
+Run [`setup-oran-access.sh`](setup-oran-access.sh) separately after deployment
+on the control-plane host. Start from `O-RAN/` as a regular user with sudo
+privileges. Preview the account list first, then run the same command without
+`--dry-run` to enroll those users.
+
+```bash
+./NearRT-RIC/setup-oran-access.sh --dry-run admin,nexus
+./NearRT-RIC/setup-oran-access.sh admin,nexus
+```
+
+> [!WARNING]
+> This grants **cluster administrator** access. Use `all` only if you trust
+> every eligible local user to administer the cluster and read its secrets.
+> The Headlamp token also grants administrator access.
+
+To enroll every eligible local account instead, use
+
+```bash
+./NearRT-RIC/setup-oran-access.sh --dry-run all
+./NearRT-RIC/setup-oran-access.sh all
+```
+
+Both forms select local accounts with a regular UID, an existing home directory
+and an interactive shell listed in `/etc/shells`. The helper excludes root.
+Enrollment adds members to `oran-admins`. It preserves existing personal files
+and does not remove previous members. Run it again to enroll new users.
+
+The helper generates a separate [kubeadm credential](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-certs/#generating-kubeconfig-files-for-additional-users)
+for each managed account. It links `~/.kube/config` and, when Headlamp is
+installed, `~/k8s-extra/admin-token.txt` to private files under
+`/etc/oran-access/users/`. It uses the Headlamp service user to find the
+original token. Set `ORAN_INSTALL_USER` or `OUTDIR` if the installer used a
+different account or output directory. Rerun after token rotation to refresh
+managed copies and reissue managed certificates.
+
+If `/etc/environment` contains `KUBECONFIG=/root/.kube/config`, the helper
+backs it up to `/etc/environment.oran-backup` and removes those exact lines
+system-wide. Other explicit kubeconfig selections stay in place.
+
+Log out and back in, then run `id -nG` and `kubectl get svc -A`. If Headlamp
+is enabled, run `get-headlamp`. Removing a Linux group membership alone cannot
+invalidate credentials that a user has already copied.
 
 ## Initialize the ric-dep submodule manually
 
@@ -230,15 +281,62 @@ systemctl status headlamp-portforward.service
 journalctl -u headlamp-portforward.service -n 30 --no-pager
 ```
 
+## Helper scripts
+
+Run these commands from `NearRT-RIC/` as your regular user. The installer
+uses [`get-env.sh`](get-env.sh) to display endpoints. The other helpers run
+only when you invoke them separately.
+
+| Task | Command | When to use it |
+| --- | --- | --- |
+| [Export endpoints](#verify-the-deployment) | `source ./get-env.sh` | Load the current RIC service addresses into your shell. |
+| [Grant local access](#grant-local-user-access) | `./setup-oran-access.sh --dry-run admin,nexus` | Preview the users who would receive cluster administrator access. |
+| [Restore DNS](#restore-dns) | `./fix-dns.sh eno1 8.8.8.8 8.8.4.4` | Repair host name resolution after a network change. |
+| [Enable real-time scheduling](#enable-real-time-scheduling) | `./real_time_grp.sh` | Allow the current user to request real-time priority and lock memory. |
+| [Tune the Ethernet adapter](#tune-the-ethernet-adapter) | `./transport_scoket_tune.sh` | Adjust an Intel X710 10 GbE adapter after checking its limits. |
+
+### Restore DNS
+
+[`fix-dns.sh`](fix-dns.sh) accepts an interface followed by two DNS servers.
+The table shows its defaults. Substitute your interface and network's DNS
+servers, especially if you rely on internal hostnames.
+
+The script enables `systemd-resolved`, points `/etc/resolv.conf` at its stub
+resolver and routes DNS queries through the selected interface using `~.`.
+Review `resolvectl status` and check a hostname you use. The script can
+finish even if its test lookup fails.
+
+### Enable real-time scheduling
+
+[`real_time_grp.sh`](real_time_grp.sh) adds the current user to `realtime`
+and writes `/etc/security/limits.d/99-realtime.conf`. The limits apply to
+every member of that group. After rebooting, run `ulimit -r` and `ulimit -l`
+in a new shell. Expect `99` and `unlimited`, respectively.
+
+### Tune the Ethernet adapter
+
+> [!WARNING]
+> [`transport_scoket_tune.sh`](transport_scoket_tune.sh) targets `enp5s0f0np0`
+> with an RX and TX ring size of `8160`. Check your interface with `ip link`
+> and its limits with `ethtool -g <interface>`. Edit `IFACE` and `RING_SIZE`
+> in the script to match your hardware before answering `y`.
+
+The script sets both ring sizes, enables transmit and receive pause frames,
+and disables GRO, GSO and TSO. Check the results with `ethtool -g`,
+`ethtool -a` and `ethtool -k`, each followed by the interface name.
+
 ## Repository structure
 
 ```text
 NearRT-RIC/
 ├── install.sh    # Run all seven deployment steps
+├── setup-oran-access.sh # Enroll local users after deployment
 ├── ric-dep/      # O-RAN SC deployment scripts and Helm charts (Git submodule)
 ├── nginx.sh      # Configure NGINX and authentication
 ├── kubernetes.sh # Provision Kubernetes and its add-ons
 ├── fix-dns.sh    # Restore DNS if setup disrupts name resolution
+├── real_time_grp.sh # Configure real-time scheduling and memory limits
+├── transport_scoket_tune.sh # Tune Intel X710 Ethernet settings
 ├── get-env.sh    # Display and export RIC service endpoints
 └── install_common_templates_to_helm.sh # Install common Helm templates
 ```

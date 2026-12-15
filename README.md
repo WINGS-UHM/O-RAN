@@ -51,6 +51,9 @@ See the deployment guide to [select a release](NearRT-RIC/Readme.md#install-the-
 [override host settings](NearRT-RIC/Readme.md#optional) or
 [verify the deployment](NearRT-RIC/Readme.md#verify-the-deployment).
 
+After deployment, use the [local user access helper](NearRT-RIC/Readme.md#grant-local-user-access)
+to grant Kubernetes and Headlamp access to selected accounts.
+
 ### 5G NR uplink sensing
 
 We recommend two forks for the gNB and UE configurations in this repository.

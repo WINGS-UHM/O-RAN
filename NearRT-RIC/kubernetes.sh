@@ -428,15 +428,14 @@ EOF
     fail "Failed to get the admin token from secret $secretid"
   fi
 
-  printf "%s" "$token" >"$OUTDIR/admin-token.txt"
-  chmod 644 "$OUTDIR/admin-token.txt"
+  (umask 077 && printf "%s" "$token" >"$OUTDIR/admin-token.txt")
+  chmod 600 "$OUTDIR/admin-token.txt"
   log SUCCESS "Exported the Headlamp login token to $OUTDIR/admin-token.txt"
 }
 
 export_kubeconfig() {
   log INFO "Exporting kubeconfig to $OUTDIR/kubeconfig"
-  cp -f "$HOME/.kube/config" "$OUTDIR/kubeconfig"
-  chmod 644 "$OUTDIR/kubeconfig"
+  install -m 600 "$HOME/.kube/config" "$OUTDIR/kubeconfig"
 }
 
 configure_registry() {
