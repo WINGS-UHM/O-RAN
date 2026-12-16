@@ -46,6 +46,7 @@ cell_cfg:
     mcs_table: qam64
   pusch:
     mcs_table: qam64
+    max_consecutive_kos: 200  # Consecutive CRC failures before RLF (default 100).
 
 e2:
   enable_du_e2: false

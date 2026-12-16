@@ -39,6 +39,8 @@ cell_cfg:
     nof_ul_symbols: 0
   csi:
     csi_rs_enabled: true
+  pusch:
+    max_consecutive_kos: 200  # Consecutive CRC failures before RLF (default 100).
   pucch:
     nof_cell_csi_res: 1
 

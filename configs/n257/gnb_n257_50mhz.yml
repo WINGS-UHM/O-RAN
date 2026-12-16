@@ -61,6 +61,8 @@ cell_cfg:
     zero_correlation_zone: 13
     total_nof_ra_preambles: 4
     nof_cb_preambles_per_ssb: 4
+  pusch:
+    max_consecutive_kos: 200  # Consecutive CRC failures before RLF (default 100).
   pucch:
     nof_cell_res_set_configs: 1
     nof_cell_sr_res: 2
