@@ -14,11 +14,12 @@ respectively.
 ## Choose a configuration pair
 
 Each pair uses one 5G SA carrier, one receive port and one transmit layer.
-The n3 example uses UHD. The n78 and n257 `_zmq` examples use ZeroMQ.
+The n3 band folder uses UHD. The n78 and n257 `_zmq` examples use ZeroMQ.
+For repeatable uplink motion on all three bands, use the [ZeroMQ Doppler profiles](simulation/) with the local `data_sim` build.
 
 | Band              | Channel widths (MHz)                            | Common and SSB spacing | ZeroMQ I/Q ports (DL / UL) |
 | ----------------- | ----------------------------------------------- | ---------------------- | -------------------------- |
-| [n3 FDD](n3/)     | 20                                              | 15 kHz                 | UHD only                   |
+| [n3 FDD](n3/)     | 20                                              | 15 kHz                 | 3000 / 3001 (simulation)   |
 | [n78 TDD](n78/)   | 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100 | 30 kHz                 | 2000 / 2001                |
 | [n257 TDD](n257/) | 50, 100, 200, 400                               | 120 kHz                | 25700 / 25701              |
 

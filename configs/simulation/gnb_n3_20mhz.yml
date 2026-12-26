@@ -1,0 +1,72 @@
+# ZeroMQ gNB paired with ue_n3_20mhz.conf.
+# n3 FDD, 20 MHz, 15 kHz SSB and common SCS.
+
+cu_cp:
+  amf:
+    addrs: ["10.53.1.2"]
+    port: 38412
+    bind_addrs: ["10.53.1.1"]
+    supported_tracking_areas:
+      - tac: 7
+        plmn_list:
+          - plmn: "00101"
+            tai_slice_support_list:
+              - sst: 1
+
+cu_up:
+  ngu:
+    socket:
+      - bind_addr: 10.53.1.1
+
+ru_sdr:
+  device_driver: zmq
+  device_args: "tx_port=tcp://127.0.0.1:3000,rx_port=tcp://127.0.0.1:3001"
+  srate: 23.04
+  tx_gain: 0
+  rx_gain: 0
+
+cell_cfg:
+  dl_arfcn: 368500
+  band: 3
+  channel_bandwidth_MHz: 20
+  common_scs: 15
+  plmn: "00101"
+  tac: 7
+  pci: 1
+  # Use the common search space and fallback DCI formats supported by srsUE.
+  pdcch:
+    dedicated:
+      ss2_type: common
+      dci_format_0_1_and_1_1: false
+    common:
+      ss0_index: 0
+      coreset0_index: 12
+  prach:
+    prach_config_index: 1
+  pdsch:
+    mcs_table: qam64
+  pusch:
+    mcs_table: qam64
+    max_consecutive_kos: 200  # Consecutive CRC failures before RLF (default 100).
+
+log:
+  filename: /tmp/gnb_n3_20mhz_doppler.log
+  all_level: warning
+
+pcap:
+  ngap_enable: false
+  n3_enable: false
+  e1ap_enable: false
+  e2ap_enable: false
+  f1ap_enable: false
+  f1u_enable: false
+  rlc_enable: false
+  mac_enable: false
+  xnap_enable: false
+
+isac:
+  enabled: true
+  bind_addr: 0.0.0.0
+  port: 5556
+  nof_rx_ports: 1
+  nof_tx_layers: 1
