@@ -15,7 +15,7 @@ respectively.
 
 Each pair uses one 5G SA carrier, one receive port and one transmit layer.
 The n3 band folder uses UHD. The n78 and n257 `_zmq` examples use ZeroMQ.
-For repeatable uplink motion on all three bands, use the [ZeroMQ Doppler profiles](simulation/) with the local `data_sim` build.
+For a +2 Hz uplink tone with noise and static multipath on all three bands, use the [ZeroMQ Doppler profiles](simulation/) with [`isacue` on `data_sim`](https://github.com/WINGS-UHM/srsRAN_4G/tree/data_sim).
 
 | Band              | Channel widths (MHz)                            | Common and SSB spacing | ZeroMQ I/Q ports (DL / UL) |
 | ----------------- | ----------------------------------------------- | ---------------------- | -------------------------- |
